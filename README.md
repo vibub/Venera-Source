@@ -19,6 +19,10 @@
 
 本地试用不用先导入 [index.json](index.json)。索引中的脚本路径相对索引地址解析，发布后可按 [Venera-Next 仓库指南](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.5/doc/user/source_repositories.zh.md) 添加仓库。
 
+## 在线安装
+
+打开 **漫画源 → 原仓库 → 添加仓库**，填写链接 `https://cdn.jsdelivr.net/gh/vibub/Venera-Source@main/index.json` 或 `https://raw.githubusercontent.com/vibub/Venera-Source/main/index.json`。
+
 ## CosplayTele
 
 1. 在「发现」打开最新与近七日热门，或用搜索入口选择 `CosplayTele`。打开图集即可阅读。点详情「信息」里的分类或标签名称，可在应用内打开对应作品列表；最新、搜索、分类、标签和作者作品列表从源站分页栏读取总页数；有末页数字时，第一页就能显示完整总数。热门排行接口没有总数，只会在确认有下一条作品时开放下一页。详情下方还会显示源站提供的 **Recommend For You**（相关推荐）。
