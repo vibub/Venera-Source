@@ -11,7 +11,7 @@
 | [OSOSEDKI](ososedki.js) | 最新、热门、关键词或模特／角色／作品搜索、详情标签跳转、图集阅读 |
 | [Hentai Cosplay](hentaicosplay.js) | 最新、热门、关键词搜索、标签排行、详情标签跳转、相关推荐和单册图库 |
 | [JJCOS](jjcos.js) | Cosplay 标签归档、关键词搜索、详情标签跳转、单册图集；没有独立的最新或分时榜入口 |
-| [ehentai](ehentai.js) | E-Hentai 最新、热门、关键词搜索和图库阅读；普通页下载失败时尝试换一次图片节点 |
+| [ehentai](ehentai.js) | E-Hentai 完整版：浏览、搜索、账号、站点收藏、评论和归档；普通页下载失败时尝试换一次图片节点 |
 
 ## 从本地文件安装
 
@@ -39,8 +39,8 @@
 
 ## E-Hentai
 
-- **完整版本（本地安装）**：在仓库目录运行 `node build-ehentai-full.cjs`（Node.js 22+）。[补丁工具](build-ehentai-full.cjs)从固定提交下载并校验上游 `1.2.0`，只修改普通页的图片失败恢复和本地安装元数据，输出 `.local/ehentai.js`（`1.2.2`）。它保留上游的账号操作、站点收藏、评论、归档和多页查看器。也可将原始上游文件路径作为唯一参数离线生成；工具不会覆盖已有输出。
-- 在 Venera-Next 选 **漫画源 → 添加来源 → 选择文件**，导入生成的脚本。已装同 key 的源就选 **重新加载**，不用卸载。仓库在线索引仍列出独立实现的 `1.2.1`：上游仓库未声明再分发许可证，因此本仓库只发布补丁，不提交生成的上游完整文件。
+- **在线安装或更新**：在 Venera-Next 刷新本仓库，安装或检查更新到 `1.2.2`。已安装同 key 的 `ehentai` 不用卸载；若关联的是其他仓库，先在「管理来源」切到本仓库。也可直接导入[完整版脚本](ehentai.js)，选择「重新加载」。
+- `1.2.2` 保留上游 `1.2.0` 的账号操作、站点收藏、评论、归档和多页查看器。[补丁工具](build-ehentai-full.cjs)可重新生成该版本，便于核对与上游的差异。
 - 正常图片仍由站点 API 分配；某页图片下载失败后，脚本通过该页的网页重载入口尝试一次。只有站点返回不同的图片节点时才再次下载；如果仍是原节点，就保留原错误。此改动不改变客户端的代理或 TLS 设置，无法保证每张图片都能读到。
 
 ## 验证情况
@@ -67,4 +67,4 @@ npm test
 
 ## 来源与许可
 
-Cosplay 系列源由 [Keiyoushi 的 Kotlin 扩展](https://github.com/keiyoushi/extensions-source)移植；E-Hentai 源参考 [venera-configs 上游实现](https://github.com/venera-app/venera-configs/blob/78c87f00aa708b4740fd5ccae4e9bced5b8ae583/ehentai.js)和 [EHWiki 的图片重载说明](https://ehwiki.org/wiki/Technical_Issues#E-Hentai_Galleries)，按 [Venera-Next 漫画源 API](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.5/doc/api/comic_source.zh.md)独立实现。各脚本头部标明对应的参考路径。本仓库使用 [Apache License 2.0](LICENSE)，不是上述项目的官方仓库。
+Cosplay 系列源由 [Keiyoushi 的 Kotlin 扩展](https://github.com/keiyoushi/extensions-source)移植。[E-Hentai 源](ehentai.js)基于 [venera-configs 上游 1.2.0](https://github.com/venera-app/venera-configs/blob/586880821a654a3dc34d15331135ab12bdbf321e/ehentai.js)，换图补丁参考 [EHWiki 的图片重载说明](https://ehwiki.org/wiki/Technical_Issues#E-Hentai_Galleries)。本仓库的 [Apache License 2.0](LICENSE)不授予该文件中上游部分的权利。此仓库不是上述项目的官方仓库。

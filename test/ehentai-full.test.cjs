@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
+const { createSource } = require('./source-host.cjs');
 const { load } = require('cheerio');
 const { patchEhentai } = require('../build-ehentai-full.cjs');
 
@@ -113,4 +114,47 @@ test('optional key is not required; same node and unusable responses stop', asyn
         assert.equal(broken.requests.length, 1);
         assert.equal(broken.documents.size, 0);
     }
+});
+
+test('the online script exposes the original account, favorites, comments and archive callbacks', () => {
+    const { source, requests, documents } = createSource('ehentai.js');
+    for (const callback of [source.account.loginWithWebview.onLoginSuccess,
+        source.account.loginWithCookies.validate, source.account.logout, source.favorites.loadFolders,
+        source.favorites.addOrDelFavorite, source.favorites.loadNext, source.comic.loadComments,
+        source.comic.sendComment, source.comic.voteComment, source.comic.archive.getArchives,
+        source.comic.archive.getDownloadUrl]) {
+        assert.equal(typeof callback, 'function');
+    }
+    assert.equal(requests.length, 0);
+    assert.equal(documents.size, 0);
+});
+
+test('the online script reschedules the failed page only, without reloading gallery metadata', async () => {
+    const id = 'https://e-hentai.org/g/424242/a123456789/';
+    const first = 'https://e-hentai.org/s/a123456789/424242-1';
+    const page = 'https://e-hentai.org/s/b123456789/424242-2';
+    const next = 'https://node-b.invalid/img.webp';
+    const { source, requests, documents } = createSource('ehentai.js', (_url, request) => {
+        if (request.method === 'POST') {
+            assert.equal(request.url, 'https://api.e-hentai.org/api.php');
+            assert.equal(request.data.method, 'showpage');
+            assert.equal(request.data.page, 2);
+            assert.equal(request.data.imgkey, 'b123456789');
+            return JSON.stringify({ i3: imageHtml });
+        }
+        assert.equal(request.url, `${page}?nl=a-b`);
+        return `<img id="img" src="${next}">`;
+    });
+    source.loadSetting = key => source.settings[key].default;
+    // Supply the baseline gallery metadata independently of the changed callback.
+    source.comic.loadThumbnails = async () => ({ thumbnails: ['first', 'second'], urls: [first, page] });
+    source.comic.getKey = async () => ({ showkey: 'synthetic' });
+    const config = await source.comic.onImageLoad('1', id, null);
+    assert.equal(config.url, initial);
+    assert.equal(requests.length, 1);
+    const alternate = await config.onLoadFailed();
+    assert.equal(alternate.url, next);
+    assert.equal(alternate.onLoadFailed, undefined);
+    assert.equal(requests.length, 2);
+    assert.equal(documents.size, 0);
 });

@@ -51,8 +51,8 @@
   {
     "name": "ehentai",
     "key": "ehentai",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "fileName": "ehentai.js",
-    "description": "E-Hentai 图库。支持最新、热门、搜索和阅读；普通页下载失败时尝试从网页换一次图片节点。"
+    "description": "E-Hentai 完整版，保留账号、站点收藏、评论和归档；普通页下载失败时尝试从网页换一次图片节点。"
   }
 ]

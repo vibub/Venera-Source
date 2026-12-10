@@ -72,6 +72,15 @@ function patchEhentai(source) {
             } else if(res.nl) {`);
 }
 
+function publishedScript(source) {
+    return [
+        '// Upstream: https://github.com/venera-app/venera-configs/blob/586880821a654a3dc34d15331135ab12bdbf321e/ehentai.js',
+        '// Local changes: version metadata and one alternate image-node attempt for a failed ordinary page.',
+        "// The repository's Apache-2.0 notice does not grant rights to the upstream portions of this file.",
+        patchEhentai(source).replace(/[\t ]+(?=\r?$)/gm, ''),
+    ].join('\n');
+}
+
 async function main() {
     const [input, ...extra] = process.argv.slice(2);
     if (extra.length) throw new Error('Usage: node build-ehentai-full.cjs [path-to-original-ehentai.js]');
@@ -88,7 +97,7 @@ async function main() {
     }
     const dir = join(__dirname, '.local');
     const output = join(dir, 'ehentai.js');
-    const script = patchEhentai(bytes.toString('utf8'));
+    const script = publishedScript(bytes.toString('utf8'));
     await mkdir(dir, { recursive: true });
     await writeFile(output, script, { encoding: 'utf8', flag: 'wx' });
     console.log(output);
@@ -99,4 +108,4 @@ if (require.main === module) main().catch(error => {
     process.exitCode = 1;
 });
 
-module.exports = { patchEhentai };
+module.exports = { patchEhentai, publishedScript };
