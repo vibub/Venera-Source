@@ -47,5 +47,12 @@
     "version": "1.0.0",
     "fileName": "jjcos.js",
     "description": "Cosplay 图集。支持浏览、搜索、标签和单册图集阅读。"
+  },
+  {
+    "name": "ehentai",
+    "key": "ehentai",
+    "version": "1.2.1",
+    "fileName": "ehentai.js",
+    "description": "E-Hentai 图库。支持最新、热门、搜索和阅读；普通页下载失败时尝试从网页换一次图片节点。"
   }
 ]

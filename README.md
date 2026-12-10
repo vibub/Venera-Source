@@ -1,6 +1,6 @@
 # Venera-Next 图库源
 
-本仓库提供七个 Venera-Next 图库源，只分发源脚本和索引，不存放图片，也不需要部署服务器。部分源含成人内容。
+本仓库提供八个 Venera-Next 图库源，只分发源脚本和索引，不存放图片，也不需要部署服务器。部分源含成人内容。
 
 | 漫画源 | 入口与功能 |
 | --- | --- |
@@ -11,6 +11,7 @@
 | [OSOSEDKI](ososedki.js) | 最新、热门、关键词或模特／角色／作品搜索、详情标签跳转、图集阅读 |
 | [Hentai Cosplay](hentaicosplay.js) | 最新、热门、关键词搜索、标签排行、详情标签跳转、相关推荐和单册图库 |
 | [JJCOS](jjcos.js) | Cosplay 标签归档、关键词搜索、详情标签跳转、单册图集；没有独立的最新或分时榜入口 |
+| [ehentai](ehentai.js) | E-Hentai 最新、热门、关键词搜索和图库阅读；普通页下载失败时尝试换一次图片节点 |
 
 ## 从本地文件安装
 
@@ -36,6 +37,11 @@
 - 图集以单册显示，阅读时按源站页序加载图片。访客遇到登录限制时，可从漫画源的账号入口使用「网页登录」，在打开的 V2PH 页面手动登录。会员内容和访问限额仍由源站控制。
 - 代理在客户端或系统中配置，脚本不包含代理地址。遇到 Cloudflare 验证时，使用客户端提供的验证入口；普通 403 不会显示成空列表。
 
+## E-Hentai
+
+- 如果已经从其他仓库安装了 `ehentai`，不用卸载或另建一个源。按 [Venera-Next 仓库指南](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.5/doc/user/source_repositories.zh.md)把已安装源的更新来源切到本仓库，再更新到 `1.2.1`；也可导入 [本仓库的脚本](ehentai.js)，选择「重新加载」。源 key 和图库 ID 保持兼容。此版本只提供浏览、搜索和阅读，不包含上游脚本的账号操作、站点收藏、评论或归档功能。
+- 正常图片仍由站点 API 分配；某页图片下载失败后，脚本通过该页的网页重载入口尝试一次。只有站点返回不同的图片节点时才再次下载；如果仍是原节点，就保留原错误。此改动不改变客户端的代理或 TLS 设置，无法保证每张图片都能读到。
+
 ## 验证情况
 
 开发依赖仅用于本地测试。用 Node.js 22+ 安装并运行：
@@ -53,10 +59,11 @@ npm test
 - **Kiutaku、OSOSEDKI、JJCOS**：用实际 HTML／JSON 验证了列表、翻页、搜索、详情、标签跳转和图片地址解析。JJCOS 首次关键词搜索会加载源站 JSON 索引，短时间内翻页和改关键词会复用它。
 - **Hentai Cosplay**：用实际网页验证了最新、热门、翻页、搜索、热门标签及其归档、详情、相关推荐和图片地址解析；抽查的详情没有作品标签，详情标签跳转由合成测试覆盖。
 - **CosplayRule34**：开发网络收到了 Cloudflare 返回的 HTTP 403；列表、详情、照片接口和排序按上游实现并用合成响应测试。
-- 五个新源都在 Venera-Next v1.18.5 随附的 QuickJS 中完成了加载检查。没有下载实图，未完成客户端界面验收。
+- Kiutaku、OSOSEDKI、JJCOS、Hentai Cosplay 和 CosplayRule34 在 Venera-Next v1.18.5 随附的 QuickJS 中完成了加载检查。没有下载实图，未完成客户端界面验收。
+- **E-Hentai**：用合成响应验证普通页、网页换节点、重复节点停止和异常响应；真实站点及原故障页尚未在客户端复测。
 
 若客户端请求失败，可在「设置 → 调试 → 打开日志」核对具体 HTTP 状态或网络错误。
 
 ## 来源与许可
 
-由 [Keiyoushi 的 Kotlin 扩展](https://github.com/keiyoushi/extensions-source)移植至 [Venera-Next 漫画源 API](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.5/doc/api/comic_source.zh.md)；各脚本头部标明对应的上游路径与版本。本仓库使用 [Apache License 2.0](LICENSE)。非 Keiyoushi 或 Venera-Next 官方仓库。
+Cosplay 系列源由 [Keiyoushi 的 Kotlin 扩展](https://github.com/keiyoushi/extensions-source)移植；E-Hentai 源参考 [venera-configs 上游实现](https://github.com/venera-app/venera-configs/blob/78c87f00aa708b4740fd5ccae4e9bced5b8ae583/ehentai.js)和 [EHWiki 的图片重载说明](https://ehwiki.org/wiki/Technical_Issues#E-Hentai_Galleries)，按 [Venera-Next 漫画源 API](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.5/doc/api/comic_source.zh.md)独立实现。各脚本头部标明对应的参考路径。本仓库使用 [Apache License 2.0](LICENSE)，不是上述项目的官方仓库。

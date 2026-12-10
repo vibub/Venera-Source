@@ -8,7 +8,7 @@ const repo = JSON.parse(readFileSync(join(root, 'index.json'), 'utf8'));
 
 test('index lists unique independent source scripts with matching runtime metadata', () => {
     assert.deepEqual(repo.map(entry => entry.key).sort(), [
-        'cosplayrule34', 'cosplaytele', 'hentaicosplay', 'jjcos', 'kiutaku', 'ososedki', 'v2ph',
+        'cosplayrule34', 'cosplaytele', 'ehentai', 'hentaicosplay', 'jjcos', 'kiutaku', 'ososedki', 'v2ph',
     ]);
     const exploreTitles = new Set();
     for (const { name, key, version, fileName } of repo) {
@@ -19,7 +19,7 @@ test('index lists unique independent source scripts with matching runtime metada
         assert.deepEqual([source.name, source.key, source.version], [name, key, version]);
         assert.equal(source.minAppVersion, '1.18.5');
         assert.equal(source.url, '');
-        assert.equal(typeof source.search.load, 'function');
+        assert.ok(typeof source.search.load === 'function' || typeof source.search.loadNext === 'function');
         assert.equal(typeof source.comic.loadInfo, 'function');
         assert.equal(typeof source.comic.loadEp, 'function');
         assert.ok(source.explore.length > 0);
