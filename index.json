@@ -54,5 +54,12 @@
     "version": "1.2.2",
     "fileName": "ehentai.js",
     "description": "E-Hentai 完整版，保留账号、站点收藏、评论和归档；普通页下载失败时尝试从网页换一次图片节点。"
+  },
+  {
+    "name": "禁漫天堂",
+    "key": "jm",
+    "version": "1.4.1",
+    "fileName": "jm.js",
+    "description": "JM 完整版；详情、章节等读取遇到线路故障时尝试备用 API，正文图片失败时尝试切换图床。"
   }
 ]

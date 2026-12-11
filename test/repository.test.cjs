@@ -8,7 +8,7 @@ const repo = JSON.parse(readFileSync(join(root, 'index.json'), 'utf8'));
 
 test('index lists unique independent source scripts with matching runtime metadata', () => {
     assert.deepEqual(repo.map(entry => entry.key).sort(), [
-        'cosplayrule34', 'cosplaytele', 'ehentai', 'hentaicosplay', 'jjcos', 'kiutaku', 'ososedki', 'v2ph',
+        'cosplayrule34', 'cosplaytele', 'ehentai', 'hentaicosplay', 'jjcos', 'jm', 'kiutaku', 'ososedki', 'v2ph',
     ]);
     const exploreTitles = new Set();
     for (const { name, key, version, fileName } of repo) {

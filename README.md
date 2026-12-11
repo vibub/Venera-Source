@@ -1,6 +1,6 @@
 # Venera-Next 图库源
 
-本仓库提供八个 Venera-Next 图库源，只分发源脚本和索引，不存放图片，也不需要部署服务器。部分源含成人内容。
+本仓库提供九个 Venera-Next 图库源，只分发源脚本和索引，不存放图片，也不需要部署服务器。部分源含成人内容。
 
 | 漫画源 | 入口与功能 |
 | --- | --- |
@@ -12,6 +12,7 @@
 | [Hentai Cosplay](hentaicosplay.js) | 最新、热门、关键词搜索、标签排行、详情标签跳转、相关推荐和单册图库 |
 | [JJCOS](jjcos.js) | Cosplay 标签归档、关键词搜索、详情标签跳转、单册图集；没有独立的最新或分时榜入口 |
 | [ehentai](ehentai.js) | E-Hentai 完整版：浏览、搜索、账号、站点收藏、评论和归档；普通页下载失败时尝试换一次图片节点 |
+| [禁漫天堂（JM）](jm.js) | 上游完整版，保留账号、收藏、评论和签到；详情／章节失败可换 API 线路，正文图片失败可换图床 |
 
 ## 从本地文件安装
 
@@ -43,6 +44,12 @@
 - `1.2.2` 保留上游 `1.2.0` 的账号操作、站点收藏、评论、归档和多页查看器。[补丁工具](build-ehentai-full.cjs)可重新生成该版本，便于核对与上游的差异。
 - 正常图片仍由站点 API 分配；某页图片下载失败后，脚本通过该页的网页重载入口尝试一次。只有站点返回不同的图片节点时才再次下载；如果仍是原节点，就保留原错误。此改动不改变客户端的代理或 TLS 设置，无法保证每张图片都能读到。
 
+## 禁漫天堂（JM）
+
+- [JM 1.4.1](jm.js)基于 venera-configs 的完整 `1.4.0`，保留原源标识、作品和章节 ID，以及登录、站点收藏、评论和签到。可从本地导入；已安装同源时选择「重新加载」，无需卸载。
+- 详情、章节、首页和搜索遇到 HTTP 5xx 或连接中断时，尝试一次备用 API。正文图片下载失败时尝试下一个图片分流，保留原图处理。取消请求、登录失败不会触发 API 换线，站点写操作也不自动重试。封面仍由当前图片分流加载。
+- 离线测试覆盖线路故障和同一图床返回；尚未在原故障网络或 Venera-Next 界面复测。
+
 ## 验证情况
 
 开发依赖仅用于本地测试。用 Node.js 22+ 安装并运行：
@@ -67,4 +74,4 @@ npm test
 
 ## 来源与许可
 
-Cosplay 系列源由 [Keiyoushi 的 Kotlin 扩展](https://github.com/keiyoushi/extensions-source)移植。[E-Hentai 源](ehentai.js)基于 [venera-configs 上游 1.2.0](https://github.com/venera-app/venera-configs/blob/586880821a654a3dc34d15331135ab12bdbf321e/ehentai.js)，换图补丁参考 [EHWiki 的图片重载说明](https://ehwiki.org/wiki/Technical_Issues#E-Hentai_Galleries)。本仓库的 [Apache License 2.0](LICENSE)不授予该文件中上游部分的权利。此仓库不是上述项目的官方仓库。
+Cosplay 系列源由 [Keiyoushi 的 Kotlin 扩展](https://github.com/keiyoushi/extensions-source)移植。[E-Hentai 源](ehentai.js)基于 [venera-configs 上游 1.2.0](https://github.com/venera-app/venera-configs/blob/586880821a654a3dc34d15331135ab12bdbf321e/ehentai.js)，换图补丁参考 [EHWiki 的图片重载说明](https://ehwiki.org/wiki/Technical_Issues#E-Hentai_Galleries)。[JM 源](jm.js)基于 [venera-configs 上游 1.4.0](https://github.com/venera-app/venera-configs/blob/40be5f6e14bb9303ea3b1c512932b91cdd01d0b8/jm.js)。本仓库的 [Apache License 2.0](LICENSE)不授予这两个文件中上游部分的权利。此仓库不是上述项目的官方仓库。

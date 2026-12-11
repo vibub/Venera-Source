@@ -7,7 +7,7 @@ const { load } = require('cheerio');
 const root = join(__dirname, '..');
 const plain = value => JSON.parse(JSON.stringify(value));
 
-function createSource(filename, respond = () => assert.fail('Unexpected request'), storage = new Map()) {
+function createSource(filename, respond = () => assert.fail('Unexpected request'), storage = new Map(), globals = {}) {
     const script = readFileSync(join(root, filename), 'utf8');
     const className = script.match(/^\s*class\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s+extends\s+ComicSource\b/m)[1];
     const requests = [];
@@ -55,6 +55,7 @@ function createSource(filename, respond = () => assert.fail('Unexpected request'
             sendRequest: request,
             deleteCookies: url => deletedCookies.push(url),
         },
+        ...globals,
     }, { filename });
     return { source, requests, documents, logs, deletedCookies, script };
 }
